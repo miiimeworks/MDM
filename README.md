@@ -15,7 +15,7 @@ Manages dependency installation and launching for ComfyUI Windows Portable in on
 ComfyUI 윈도우 포터블의 의존성 설치와 실행을 한 창에서 관리하는 도구입니다.
 
 <br>
-<img width="482" height="407" alt="001" src="https://github.com/miiimeworks/MDM/blob/main/Preview/20261011_003914.png?raw=true" style="margin-top: 20px; margin-bottom: 20px;">  
+<img width="482" height="407" alt="001" src="https://github.com/miiimeworks/MDM/blob/main/Preview/001.png?raw=true" style="margin-top: 20px; margin-bottom: 20px;">  
 <br>
 
 ---
