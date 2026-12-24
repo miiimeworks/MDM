@@ -14,12 +14,14 @@ Key Features
 1. Version Folder
     - Select the ComfyUI version folder by drag and drop. The path is saved to the INI.
 
-2. Install Tasks
-    - Lists the batch files in Dat/bat/ alphabetically and runs the checked ones in order.
+2. Install / Maintain
+    - Switches between two lists: Dat/bat/install/ and Dat/bat/maintain/. Checked items run in order.
+    - Maintain covers backup, restore, status check, update and temp cleanup.
     - Asks whether to continue when a task returns an error code.
 
 3. Run / Shutdown
     - Runs ComfyUI, or shuts down the PC when the queue is empty.
+    - Opens the MDM Dat folder. Right-click a list to open the output, models or custom_nodes folder.
 
 4. Portable Cache
     - Keeps download and temporary caches in one folder outside the version folder.
@@ -29,12 +31,14 @@ Key Features
 1. 버전 폴더
     - ComfyUI 버전 폴더를 드래그 앤 드롭으로 지정함. 경로는 INI 에 저장함.
 
-2. 설치 작업
-    - Dat/bat/ 의 배치 파일을 알파벳순으로 표시하고, 체크한 항목을 차례로 실행함.
+2. 설치 / 유지보수
+    - Dat/bat/install/ 과 Dat/bat/maintain/ 두 목록을 전환하며, 체크한 항목을 차례로 실행함.
+    - 유지보수 목록은 백업, 복원, 상태 점검, 업데이트, 임시 파일 정리를 담당함.
     - 작업이 오류 코드를 반환하면 계속할지 확인함.
 
 3. 실행 / 종료
     - ComfyUI 를 실행하거나, 큐가 비면 PC 를 종료함.
+    - MDM 의 Dat 폴더를 염. 목록을 우클릭하면 output, models, custom_nodes 폴더를 열 수 있음.
 
 4. 포터블 캐시
     - 다운로드 / 임시 캐시를 버전 폴더 밖의 한 폴더에 모음.
@@ -43,10 +47,10 @@ Key Features
 Usage
 ========================================================================
 
-1. Drop the version folder, check tasks, then click Install checked.
+1. Drop the version folder, choose Install or Maintain, check tasks, then click Run checked.
 2. Click Run ComfyUI. Queue your jobs before using Shutdown when done.
 
-1. 버전 폴더를 끌어다 놓고 작업을 체크한 뒤 Install checked 를 누름.
+1. 버전 폴더를 끌어다 놓고 Install 또는 Maintain 에서 작업을 체크한 뒤 Run checked 를 누름.
 2. Run ComfyUI 로 실행함. Shutdown when done 은 작업을 큐에 넣은 뒤 사용함.
 
 Requires Git. The scripts in Dat/bat/ and Dat/run/ assume a specific folder layout, so edit the paths for your setup. --debug records a full log.
@@ -73,7 +77,9 @@ MIIIMEDepManager/
   ├─ MIIIMEDepManager.exe        실행 파일 / Executable
   ├─ MIIIMEDepManager.ini        설정 파일 / Configuration file
   └─ Dat/
-      ├─ bat/                    설치 작업 / Install tasks
+      ├─ bat/
+      │   ├─ install/            설치 작업 / Install tasks
+      │   └─ maintain/           유지보수 작업 / Maintenance tasks
       ├─ run/                    실행, 종료 / Run and shutdown scripts
       └─ files/                  복사할 파일 / Files to copy
 ______________________________________________________________________________________________________________________
