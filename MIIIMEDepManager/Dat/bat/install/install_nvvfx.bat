@@ -16,6 +16,7 @@ if not exist "%PYTHON_EXE%" (
 echo [1/5] Pinning current torch versions...
 "%PYTHON_EXE%" -m pip freeze 2>nul | findstr /b /i /c:"torch==" /c:"torchvision==" /c:"torchaudio==" > "%CONSTRAINT%"
 type "%CONSTRAINT%"
+findstr /b /i "torch==" "%CONSTRAINT%" >nul || (echo [ERROR] Cannot read torch version. Run torch_check.bat first. & pause & exit /b 1)
 
 echo.
 echo [2/5] Installing build tools (wheel-stub, setuptools, wheel)...
@@ -43,6 +44,8 @@ echo [4/5] Restoring setuptools to a torch-compatible version (below 82)...
 
 echo.
 echo [5/5] Verifying...
-"%PYTHON_EXE%" -c "import nvvfx; print('[OK] nvvfx imported')"
-"%PYTHON_EXE%" -c "import torch; print('torch:', torch.__version__, '| CUDA available:', torch.cuda.is_available())"
+set "FAIL=0"
+"%PYTHON_EXE%" -c "import nvvfx; print('[OK] nvvfx imported')" || set "FAIL=1"
+"%PYTHON_EXE%" -c "import torch; print('torch:', torch.__version__, '| CUDA available:', torch.cuda.is_available())" || set "FAIL=1"
 pause
+exit /b %FAIL%

@@ -26,11 +26,14 @@ echo [2/3] Installing SageAttention...
 
 echo.
 echo [3/3] Verifying installation...
+set "FAIL=0"
 "%PYTHON_EXE%" -c "import triton; import sageattention; print('[OK] Triton:', triton.__version__, '| SageAttention installed successfully!')"
 if errorlevel 1 (
-    echo [WARN] Installation check failed. Your PyTorch/CUDA version ^(cu130^) may require a prebuilt wheel for sageattention.
+    set "FAIL=1"
+    echo [WARN] Installation check failed. Check that triton-windows matches your PyTorch version.
 )
 echo.
 "%PYTHON_EXE%" -c "import torch; print('Final check -> CUDA available:', torch.cuda.is_available())"
 
 pause
+exit /b %FAIL%

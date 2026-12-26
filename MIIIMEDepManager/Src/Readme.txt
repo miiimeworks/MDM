@@ -22,8 +22,9 @@ Key Features
 
 3. Run
     - Run ComfyUI starts ComfyUI. Right-click the button to use the legacy Manager.
+    - Right-click Run checked to open PowerShell.
     - Right-click a list to open the output, models, custom_nodes or MDM Dat folder.
-    - Open ComfyUI Dir opens the version folder above. Open Dat Dir opens the MDM Dat folder.
+    - Open Folder shows the [OpenDir] list (right-click: ComfyUI Dir). Open Web opens the ComfyUI page (right-click: stop ComfyUI).
 
 4. Portable Cache
     - Keeps download and temporary caches in one folder outside the version folder.
@@ -41,8 +42,9 @@ Key Features
 
 3. 실행
     - Run ComfyUI 로 실행함. 버튼을 우클릭하면 레거시 매니저로 실행함.
+    - Run checked 를 우클릭하면 PowerShell 을 엶.
     - 목록을 우클릭하면 output, models, custom_nodes, MDM 의 Dat 폴더를 열 수 있음.
-    - Open ComfyUI Dir 는 상단의 버전 폴더를, Open Dat Dir 는 MDM 의 Dat 폴더를 엶.
+    - Open Folder 는 [OpenDir] 목록을 표시함 (우클릭: ComfyUI Dir). Open Web 은 ComfyUI 화면을 엶 (우클릭: ComfyUI 종료).
 
 4. 포터블 캐시
     - 다운로드 / 임시 캐시를 버전 폴더 밖의 한 폴더에 모음.
@@ -59,9 +61,9 @@ Usage
 2. Run ComfyUI 로 실행함. 체크한 Pre-run 항목이 먼저 실행됨.
 3. 작업을 큐에 넣은 뒤 Post-run 항목을 실행함. 완료 후 종료하려면 10_wait_queue.bat 와 90_shutdown.bat 를 함께 체크함.
 
-Requires Git. Contact sheets need Dat/Tools/ffmpeg.exe. The scripts in Dat/Bat/ and Dat/Run/ assume a specific folder layout, so edit the paths for your setup. --debug records a full log.
+Requires Git (installed, or portable in Dat/Tools/Git). Contact sheets need ffmpeg. The scripts in Dat/Bat/ and Dat/Run/ assume a specific folder layout, so edit the paths for your setup. --debug records a full log.
 
-Git 이 필요하며, 시트 생성에는 Dat/Tools/ffmpeg.exe 가 필요함. Dat/Bat/, Dat/Run/ 의 스크립트는 특정 폴더 구성을 전제하므로 환경에 맞게 경로를 수정해야 함. --debug 인수는 전체 로그를 기록함.
+Git 이 필요하며(설치본 또는 Dat/Tools/Git 의 포터블), 시트 생성에는 ffmpeg 가 필요함. Dat/Bat/, Dat/Run/ 의 스크립트는 특정 폴더 구성을 전제하므로 환경에 맞게 경로를 수정해야 함. --debug 인수는 전체 로그를 기록함.
 
 ========================================================================
 Configuration (MIIIMEDepManager.ini)
@@ -71,12 +73,18 @@ Configuration (MIIIMEDepManager.ini)
 [Advanced]    LogRotationSize : Maximum log size (bytes). Default: 5242880
 [Directories] ComfyDir        : ComfyUI version folder. Default: ..\0.49.0
 [Directories] CacheDir        : Cache folder. Default: ..\Temp
-[Directories] InstallDir      : Install tasks. Default: Dat\Bat\Install
-[Directories] MaintainDir     : Maintenance tasks. Default: Dat\Bat\Maintain
-[Directories] PreRunDir       : Pre-run tasks. Default: Dat\Bat\PreRun
-[Directories] PostRunDir      : Post-run tasks. Default: Dat\Bat\PostRun
-[Files]       RunFile         : Run script. Default: Dat\Run\run_portable.bat
-[Files]       LegacyFile      : Legacy Manager run script. Default: Dat\Run\run_portable_legacy.bat
+[Directories] DataDir         : {Dat} folder. Default: Dat
+[Directories] InstallDir      : Install tasks. Default: {Dat}\Bat\Install
+[Directories] MaintainDir     : Maintenance tasks. Default: {Dat}\Bat\Maintain
+[Directories] PreRunDir       : Pre-run tasks. Default: {Dat}\Bat\PreRun
+[Directories] PostRunDir      : Post-run tasks. Default: {Dat}\Bat\PostRun
+[Files]       RunFile         : Run script. Default: {Dat}\Run\run_portable.bat
+[Files]       LegacyFile      : Legacy Manager run script. Default: {Dat}\Run\run_portable_legacy.bat
+[PowerShell]  RunAsAdmin      : 1=administrator. Default: 0
+[PowerShell]  RunPath         : Start folder. Default: {ComfyUI}
+[OpenDir]     number          : name|path for the Open Folder list
+[Web]         URL, Browser    : Page and browser for Open Web
+Macros        {ComfyUI}, {Dat}
 [Tasks]       filename=1      : checked at start / 파일명=1 이면 기본 체크 (Maintain 은 항상 해제)
 
 ========================================================================
@@ -93,7 +101,7 @@ MIIIMEDepManager/
       │   ├─ PreRun/             실행 전 작업 / Pre-run tasks
       │   └─ PostRun/            실행 후 작업 / Post-run tasks
       ├─ Run/                    실행 / Run scripts
-      ├─ Tools/                  ffmpeg.exe
+      ├─ Tools/                  Git/, ffmpeg/ ... (PATH)
       └─ files/                  복사할 파일 / Files to copy
 ______________________________________________________________________________________________________________________
 
@@ -112,4 +120,4 @@ This is a private project. No technical support is provided.
 Developer	: MIIIME 
 Website		: https://www.miiime.com 
 GitHub		: @miiimeworks 
-Update		: 2026.12.26
+Update		: 2026.12.27

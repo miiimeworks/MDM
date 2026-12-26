@@ -24,7 +24,9 @@ if not errorlevel 1 (
 )
 
 echo.
-echo [WARN] CUDA PyTorch not working. Reinstalling...
+echo [WARN] CUDA PyTorch not working.
+choice /C YN /M "Uninstall and reinstall torch"
+if errorlevel 2 exit /b 1
 "%PYTHON_EXE%" -m pip uninstall -y torch torchvision torchaudio
 
 for %%C in (cu130 cu128 cu126) do (

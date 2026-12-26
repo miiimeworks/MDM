@@ -6,6 +6,7 @@ cd /d "%COMFY_DIR%" || exit /b 1
 set "NODES_DIR=..\Dat\custom_nodes"
 set "PYTHON_EXE=.\python_embeded\python.exe"
 set "MGR_REQ=ComfyUI\manager_requirements.txt"
+set "FAIL=0"
 
 if not exist "%PYTHON_EXE%" (
     echo [ERROR] python_embeded\python.exe not found.
@@ -47,22 +48,20 @@ for %%D in ("%NODES_DIR%" "ComfyUI\custom_nodes") do (
 echo.
 echo [1/3] Upgrading pip and installing Manager requirements...
 "%PYTHON_EXE%" -m pip install --upgrade pip --no-warn-script-location
-"%PYTHON_EXE%" -m pip install -r "%MGR_REQ%" --no-warn-script-location
+"%PYTHON_EXE%" -m pip install -r "%MGR_REQ%" --no-warn-script-location || set "FAIL=1"
 "%PYTHON_EXE%" -m pip show comfyui-manager
 
 echo.
 echo [2/3] Installing requirements.txt for custom nodes...
-set "CONSTRAINT=%TEMP%\torch_constraint.txt"
-"%PYTHON_EXE%" -c "import torch,torchvision,torchaudio;print('torch==%%s'%%torch.__version__);print('torchvision==%%s'%%torchvision.__version__);print('torchaudio==%%s'%%torchaudio.__version__)" > "%CONSTRAINT%" 2>nul
+set "PY=%PYTHON_EXE%"
+set "CON=%TEMP%\torch_constraint.txt"
+"%PY%" -m pip freeze 2>nul | findstr /b /i /c:"torch==" /c:"torchvision==" /c:"torchaudio==" > "%CON%"
+findstr /b /i "torch==" "%CON%" >nul || (echo [ERROR] Cannot read torch version. Run torch_check.bat first. & pause & exit /b 1)
 for /d %%i in ("%NODES_DIR%\*") do (
-    if exist "%%i\requirements.txt" (
+    if exist "%%i\requirements.txt" if /i not "%%~xi"==".disabled" (
         echo --------------------------------------------------
         echo [Installing] %%~nxi
-        if exist "%CONSTRAINT%" (
-            "%PYTHON_EXE%" -m pip install -r "%%i\requirements.txt" -c "%CONSTRAINT%" --no-warn-script-location
-        ) else (
-            "%PYTHON_EXE%" -m pip install -r "%%i\requirements.txt" --no-warn-script-location
-        )
+        "%PY%" -s -m pip install -r "%%i\requirements.txt" -c "%CON%" --no-warn-script-location || set "FAIL=1"
     )
 )
 
@@ -71,5 +70,6 @@ echo [2.5/3] Restoring setuptools to a torch-compatible version (below 82)...
 "%PYTHON_EXE%" -m pip install "setuptools<82" --no-warn-script-location
 
 echo.
-echo [3/3] Done. Run torch_check.bat to verify torch, then start ComfyUI with --enable-manager.
+if "%FAIL%"=="1" (echo [WARN] Some installs failed. Check the messages above.) else (echo [3/3] Done. Run torch_check.bat to verify torch.)
 pause
+exit /b %FAIL%
