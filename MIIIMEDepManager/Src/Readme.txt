@@ -14,14 +14,15 @@ Key Features
 1. Version Folder
     - Select the ComfyUI version folder by drag and drop. The path is saved to the INI.
 
-2. Install / Maintain
-    - Switches between two lists: Dat/bat/install/ and Dat/bat/maintain/. Checked items run in order.
+2. Install / Maintain / Pre-run / Post-run
+    - Each category lists the bat files in its folder (Dat/Bat/). Run checked runs checked items in order.
     - Maintain covers backup, restore, status check, update and temp cleanup.
-    - Asks whether to continue when a task returns an error code.
+    - Checked Pre-run items run automatically before ComfyUI starts.
+    - Post-run works only while ComfyUI is running: queue wait, contact sheets, link removal, shutdown.
 
-3. Run / Shutdown
-    - Runs ComfyUI, or shuts down the PC when the queue is empty.
-    - Opens the MDM Dat folder. Right-click a list to open the output, models or custom_nodes folder.
+3. Run
+    - Run ComfyUI starts ComfyUI. Right-click the button to use the legacy Manager.
+    - Right-click a list to open the output, models, custom_nodes or MDM Dat folder.
 
 4. Portable Cache
     - Keeps download and temporary caches in one folder outside the version folder.
@@ -31,14 +32,15 @@ Key Features
 1. 버전 폴더
     - ComfyUI 버전 폴더를 드래그 앤 드롭으로 지정함. 경로는 INI 에 저장함.
 
-2. 설치 / 유지보수
-    - Dat/bat/install/ 과 Dat/bat/maintain/ 두 목록을 전환하며, 체크한 항목을 차례로 실행함.
-    - 유지보수 목록은 백업, 복원, 상태 점검, 업데이트, 임시 파일 정리를 담당함.
-    - 작업이 오류 코드를 반환하면 계속할지 확인함.
+2. 설치 / 유지보수 / 실행 전 / 실행 후
+    - 카테고리별 폴더(Dat/Bat/)의 bat 를 표시하며, Run checked 는 체크한 항목을 차례로 실행함.
+    - 유지보수(Maintain)는 백업, 복원, 상태 점검, 업데이트, 임시 파일 정리를 담당함.
+    - 체크한 Pre-run 항목은 ComfyUI 실행 전에 자동으로 실행함.
+    - Post-run 은 ComfyUI 실행 중에만 동작함: 큐 대기, 시트 생성, 링크 제거, 종료.
 
-3. 실행 / 종료
-    - ComfyUI 를 실행하거나, 큐가 비면 PC 를 종료함.
-    - MDM 의 Dat 폴더를 염. 목록을 우클릭하면 output, models, custom_nodes 폴더를 열 수 있음.
+3. 실행
+    - Run ComfyUI 로 실행함. 버튼을 우클릭하면 레거시 매니저로 실행함.
+    - 목록을 우클릭하면 output, models, custom_nodes, MDM 의 Dat 폴더를 열 수 있음.
 
 4. 포터블 캐시
     - 다운로드 / 임시 캐시를 버전 폴더 밖의 한 폴더에 모음.
@@ -47,27 +49,33 @@ Key Features
 Usage
 ========================================================================
 
-1. Drop the version folder, choose Install or Maintain, check tasks, then click Run checked.
-2. Click Run ComfyUI. Queue your jobs before using Shutdown when done.
+1. Drop the version folder, choose a category, check tasks, then click Run checked.
+2. Click Run ComfyUI. Checked Pre-run items run first.
+3. Queue your jobs, then run the Post-run items. To shut down when done, check both 10_wait_queue.bat and 90_shutdown.bat.
 
-1. 버전 폴더를 끌어다 놓고 Install 또는 Maintain 에서 작업을 체크한 뒤 Run checked 를 누름.
-2. Run ComfyUI 로 실행함. Shutdown when done 은 작업을 큐에 넣은 뒤 사용함.
+1. 버전 폴더를 끌어다 놓고 카테고리에서 작업을 체크한 뒤 Run checked 를 누름.
+2. Run ComfyUI 로 실행함. 체크한 Pre-run 항목이 먼저 실행됨.
+3. 작업을 큐에 넣은 뒤 Post-run 항목을 실행함. 완료 후 종료하려면 10_wait_queue.bat 와 90_shutdown.bat 를 함께 체크함.
 
-Requires Git. The scripts in Dat/bat/ and Dat/run/ assume a specific folder layout, so edit the paths for your setup. --debug records a full log.
+Requires Git. Contact sheets need Dat/Tools/ffmpeg.exe. The scripts in Dat/Bat/ and Dat/Run/ assume a specific folder layout, so edit the paths for your setup. --debug records a full log.
 
-Git 이 필요함. Dat/bat/, Dat/run/ 의 스크립트는 특정 폴더 구성을 전제하므로 환경에 맞게 경로를 수정해야 함. --debug 인수는 전체 로그를 기록함.
+Git 이 필요하며, 시트 생성에는 Dat/Tools/ffmpeg.exe 가 필요함. Dat/Bat/, Dat/Run/ 의 스크립트는 특정 폴더 구성을 전제하므로 환경에 맞게 경로를 수정해야 함. --debug 인수는 전체 로그를 기록함.
 
 ========================================================================
 Configuration (MIIIMEDepManager.ini)
 ========================================================================
 
-LogLevel        : 0=Off 1=DEBUG+ 2=INFO+ 3=WARN+ 4=ERROR. Default: 0
-LogRotationSize : Maximum log size in bytes / 로그 최대 크기. Default: 5242880
-ComfyDir        : ComfyUI version folder / 버전 폴더. Default: ..\0.49.0
-CacheDir        : Cache folder / 캐시 폴더. Default: ..\Temp
-RunFile         : Run script in Dat/run/ / 실행 파일. Default: run_portable.bat
-ShutdownFile    : Shutdown script in Dat/run/ / 종료 파일. Default: comfy_auto_shutdown.bat
-[Tasks]         : filename=1 is checked at start / 파일명=1 이면 기본 체크
+[Options]     LogLevel        : 0=Off, 1=DEBUG+ ... 4=ERROR. Default: 0
+[Advanced]    LogRotationSize : Maximum log size (bytes). Default: 5242880
+[Directories] ComfyDir        : ComfyUI version folder. Default: ..\0.49.0
+[Directories] CacheDir        : Cache folder. Default: ..\Temp
+[Directories] InstallDir      : Install tasks. Default: Dat\Bat\Install
+[Directories] MaintainDir     : Maintenance tasks. Default: Dat\Bat\Maintain
+[Directories] PreRunDir       : Pre-run tasks. Default: Dat\Bat\PreRun
+[Directories] PostRunDir      : Post-run tasks. Default: Dat\Bat\PostRun
+[Files]       RunFile         : Run script. Default: Dat\Run\run_portable.bat
+[Files]       LegacyFile      : Legacy Manager run script. Default: Dat\Run\run_portable_legacy.bat
+[Tasks]       filename=1      : checked at start / 파일명=1 이면 기본 체크 (Maintain 은 항상 해제)
 
 ========================================================================
 File Organization
@@ -77,10 +85,13 @@ MIIIMEDepManager/
   ├─ MIIIMEDepManager.exe        실행 파일 / Executable
   ├─ MIIIMEDepManager.ini        설정 파일 / Configuration file
   └─ Dat/
-      ├─ bat/
-      │   ├─ install/            설치 작업 / Install tasks
-      │   └─ maintain/           유지보수 작업 / Maintenance tasks
-      ├─ run/                    실행, 종료 / Run and shutdown scripts
+      ├─ Bat/
+      │   ├─ Install/            설치 작업 / Install tasks
+      │   ├─ Maintain/           유지보수 작업 / Maintenance tasks
+      │   ├─ PreRun/             실행 전 작업 / Pre-run tasks
+      │   └─ PostRun/            실행 후 작업 / Post-run tasks
+      ├─ Run/                    실행 / Run scripts
+      ├─ Tools/                  ffmpeg.exe
       └─ files/                  복사할 파일 / Files to copy
 ______________________________________________________________________________________________________________________
 
@@ -99,4 +110,4 @@ This is a private project. No technical support is provided.
 Developer	: MIIIME 
 Website		: https://www.miiime.com 
 GitHub		: @miiimeworks 
-Update		: 2026.12.23
+Update		: 2026.12.26
