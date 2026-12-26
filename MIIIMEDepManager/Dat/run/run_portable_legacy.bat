@@ -32,6 +32,7 @@ set "XDG_CACHE_HOME=%CACHE%"
 set "TEMP=%CACHE%\temp"
 set "TMP=%CACHE%\temp"
 set "PYTHONNOUSERSITE=1"
+if defined MDM_DIR set "PATH=%MDM_DIR%\Dat\Tools;%PATH%"
 
 ".\python_embeded\python.exe" -s ComfyUI\main.py --windows-standalone-build --disable-auto-launch --cache-none --enable-manager --enable-manager-legacy-ui --output-directory ..\Dat\output --input-directory ..\Dat\input --user-directory ..\Dat\user
 

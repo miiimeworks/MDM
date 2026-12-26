@@ -23,6 +23,7 @@ Key Features
 3. Run
     - Run ComfyUI starts ComfyUI. Right-click the button to use the legacy Manager.
     - Right-click a list to open the output, models, custom_nodes or MDM Dat folder.
+    - Open ComfyUI Dir opens the version folder above. Open Dat Dir opens the MDM Dat folder.
 
 4. Portable Cache
     - Keeps download and temporary caches in one folder outside the version folder.
@@ -41,6 +42,7 @@ Key Features
 3. 실행
     - Run ComfyUI 로 실행함. 버튼을 우클릭하면 레거시 매니저로 실행함.
     - 목록을 우클릭하면 output, models, custom_nodes, MDM 의 Dat 폴더를 열 수 있음.
+    - Open ComfyUI Dir 는 상단의 버전 폴더를, Open Dat Dir 는 MDM 의 Dat 폴더를 엶.
 
 4. 포터블 캐시
     - 다운로드 / 임시 캐시를 버전 폴더 밖의 한 폴더에 모음.
