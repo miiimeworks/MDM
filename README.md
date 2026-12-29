@@ -113,6 +113,7 @@ Macros: `{ComfyUI}`, `{Dat}`
 MIIIMEDepManager/
   ├─ MIIIMEDepManager.exe        실행 파일 / Executable
   ├─ MIIIMEDepManager.ini        설정 파일 / Configuration file
+  ├─ Set/                        원본 설정 파일 (선택) / Original.ini (optional)
   └─ Dat/
       ├─ Bat/
       │   ├─ Install/            설치 작업 / Install tasks

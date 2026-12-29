@@ -69,40 +69,41 @@ Git 이 필요하며(설치본 또는 Dat/Tools/Git 의 포터블), 시트 생�
 Configuration (MIIIMEDepManager.ini)
 ========================================================================
 
-[Options]     LogLevel        : 0=Off, 1=DEBUG+ ... 4=ERROR. Default: 0
-[Advanced]    LogRotationSize : Maximum log size (bytes). Default: 5242880
-[Directories] ComfyDir        : ComfyUI version folder. Default: ..\0.49.0
-[Directories] CacheDir        : Cache folder. Default: ..\Temp
-[Directories] DataDir         : {Dat} folder. Default: Dat
-[Directories] InstallDir      : Install tasks. Default: {Dat}\Bat\Install
-[Directories] MaintainDir     : Maintenance tasks. Default: {Dat}\Bat\Maintain
-[Directories] PreRunDir       : Pre-run tasks. Default: {Dat}\Bat\PreRun
-[Directories] PostRunDir      : Post-run tasks. Default: {Dat}\Bat\PostRun
-[Files]       RunFile         : Run script. Default: {Dat}\Run\run_portable.bat
-[Files]       LegacyFile      : Legacy Manager run script. Default: {Dat}\Run\run_portable_legacy.bat
-[PowerShell]  RunAsAdmin      : 1=administrator. Default: 0
-[PowerShell]  RunPath         : Start folder. Default: {ComfyUI}
-[OpenDir]     number          : name|path for the Open Folder list
-[Web]         URL, Browser    : Page and browser for Open Web
-Macros        {ComfyUI}, {Dat}
-[Tasks]       filename=1      : checked at start / 파일명=1 이면 기본 체크 (Maintain 은 항상 해제)
+[Options]     	LogLevel        	: 0=Off, 1=DEBUG+ ... 4=ERROR. Default: 0
+[Advanced]    	LogRotationSize 	: Maximum log size (bytes). Default: 5242880
+[Directories] 	ComfyDir        	: ComfyUI version folder. Default: ..\0.49.0
+[Directories] 	CacheDir        	: Cache folder. Default: ..\Temp
+[Directories] 	DataDir         		: {Dat} folder. Default: Dat
+[Directories] 	InstallDir      		: Install tasks. Default: {Dat}\Bat\Install
+[Directories] 	MaintainDir     	: Maintenance tasks. Default: {Dat}\Bat\Maintain
+[Directories] 	PreRunDir       	: Pre-run tasks. Default: {Dat}\Bat\PreRun
+[Directories] 	PostRunDir      	: Post-run tasks. Default: {Dat}\Bat\PostRun
+[Files]       	RunFile         		: Run script. Default: {Dat}\Run\run_portable.bat
+[Files]       	LegacyFile      	: Legacy Manager run script. Default: {Dat}\Run\run_portable_legacy.bat
+[PowerShell]  	RunAsAdmin      	: 1=administrator. Default: 0
+[PowerShell]  	RunPath         	: Start folder. Default: {ComfyUI}
+[OpenDir]     	number          	: name|path for the Open Folder list
+[Web]         	URL, Browser    	: Page and browser for Open Web
+Macros        	{ComfyUI}, {Dat}
+[Tasks]       	filename=1      	: checked at start / 파일명=1 이면 기본 체크 (Maintain 은 항상 해제)
 
 ========================================================================
 File Organization
 ========================================================================
 
 MIIIMEDepManager/
-  ├─ MIIIMEDepManager.exe        실행 파일 / Executable
-  ├─ MIIIMEDepManager.ini        설정 파일 / Configuration file
+  ├─ MIIIMEDepManager.exe   	실행 파일 / Executable
+  ├─ MIIIMEDepManager.ini   	설정 파일 / Configuration file
+  ├─ Set/                       		원본 설정 파일 (선택) / Original.ini (optional) / 
   └─ Dat/
       ├─ Bat/
-      │   ├─ Install/            설치 작업 / Install tasks
-      │   ├─ Maintain/           유지보수 작업 / Maintenance tasks
-      │   ├─ PreRun/             실행 전 작업 / Pre-run tasks
-      │   └─ PostRun/            실행 후 작업 / Post-run tasks
-      ├─ Run/                    실행 / Run scripts
-      ├─ Tools/                  Git/, ffmpeg/ ... (PATH)
-      └─ files/                  복사할 파일 / Files to copy
+      │   ├─ Install/           		설치 작업 / Install tasks
+      │   ├─ Maintain/          	유지보수 작업 / Maintenance tasks
+      │   ├─ PreRun/            	실행 전 작업 / Pre-run tasks
+      │   └─ PostRun/            	실행 후 작업 / Post-run tasks
+      ├─ Run/                    	실행 / Run scripts
+      ├─ Tools/                  	Git/, ffmpeg/ ... (PATH)
+      └─ files/                  		복사할 파일 / Files to copy
 ______________________________________________________________________________________________________________________
 
 This program was created with AutoIt. Some antivirus programs may incorrectly detect it as a virus.
