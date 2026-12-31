@@ -22,23 +22,23 @@ ComfyUI 윈도우 포터블의 의존성 설치와 실행을 한 창에서 관�
 
 ## Key Features
 
-1. Version Folder
-    - Select the ComfyUI version folder by drag and drop. The path is saved to the INI.
+1. Version Dir
+    - Select the ComfyUI version Dir by drag and drop. The path is saved to the INI.
 
 2. Install / Maintain / Pre-run / Post-run
-    - Each category lists the bat files in its folder (`Dat/Bat/`). **Run checked** runs checked items in order.
+    - Each category lists the bat files in its Dir (`Dat/Bat/`). **Run checked** runs checked items in order.
     - Maintain covers backup, restore, status check, update and temp cleanup.
     - Checked Pre-run items run automatically before ComfyUI starts.
     - Post-run works only while ComfyUI is running: queue wait, contact sheets, link removal, shutdown.
 
 3. Run
-    - **Run ComfyUI** starts ComfyUI. Right-click the button to use the legacy Manager.
-    - Right-click **Run checked** to open PowerShell.
-    - Right-click a list to open the output, models, custom_nodes or MDM Dat folder.
-    - **Open Folder** shows the `[OpenDir]` list (right-click: ComfyUI Dir). **Open Web** opens the ComfyUI page (right-click: stop ComfyUI).
+    - **Run ComfyUI** starts ComfyUI. Right-click the button for other run files (legacy Manager).
+    - Right-click **Run checked** to open a terminal (PowerShell or CMD).
+    - Right-click a list to open the output, models, custom_nodes or MDM Dat Dir.
+    - **Open Dir** opens the main Dir (right-click: Dir list). **Open Web** opens the ComfyUI page (right-click: server menu).
 
 4. Portable Cache
-    - Keeps download and temporary caches in one folder outside the version folder.
+    - Keeps download and temporary caches in one Dir outside the version Dir.
 
 [주요 기능]
 
@@ -52,10 +52,10 @@ ComfyUI 윈도우 포터블의 의존성 설치와 실행을 한 창에서 관�
     - Post-run 은 ComfyUI 실행 중에만 동작함: 큐 대기, 시트 생성, 링크 제거, 종료.
 
 3. 실행
-    - **Run ComfyUI** 로 실행함. 버튼을 우클릭하면 레거시 매니저로 실행함.
-    - **Run checked** 를 우클릭하면 PowerShell 을 엶.
+    - **Run ComfyUI** 로 실행함. 버튼을 우클릭하면 다른 실행 파일(레거시 매니저)을 고름.
+    - **Run checked** 를 우클릭하면 터미널(PowerShell / CMD)을 엶.
     - 목록을 우클릭하면 output, models, custom_nodes, MDM 의 Dat 폴더를 열 수 있음.
-    - **Open Folder** 는 `[OpenDir]` 목록을 표시함 (우클릭: ComfyUI Dir). **Open Web** 은 ComfyUI 화면을 엶 (우클릭: ComfyUI 종료).
+    - **Open Dir** 는 기본 폴더를 엶 (우클릭: 폴더 목록). **Open Web** 은 ComfyUI 화면을 엶 (우클릭: 서버 메뉴).
 
 4. 포터블 캐시
     - 다운로드 / 임시 캐시를 버전 폴더 밖의 한 폴더에 모음.
@@ -64,7 +64,7 @@ ComfyUI 윈도우 포터블의 의존성 설치와 실행을 한 창에서 관�
 
 ## Usage
 
-1. Drop the version folder, choose a category, check tasks, then click **Run checked**.
+1. Drop the version Dir, choose a category, check tasks, then click **Run checked**.
 2. Click **Run ComfyUI**. Checked Pre-run items run first.
 3. Queue your jobs, then run the Post-run items. To shut down when done, check both `10_wait_queue.bat` and `90_shutdown.bat`.
 
@@ -74,9 +74,9 @@ ComfyUI 윈도우 포터블의 의존성 설치와 실행을 한 창에서 관�
 2. **Run ComfyUI** 로 실행함. 체크한 Pre-run 항목이 먼저 실행됨.
 3. 작업을 큐에 넣은 뒤 Post-run 항목을 실행함. 완료 후 종료하려면 `10_wait_queue.bat` 와 `90_shutdown.bat` 를 함께 체크함.
 
-Requires Git (installed, or portable in `Dat/Tools/Git`). Contact sheets need ffmpeg. The scripts in `Dat/Bat/` and `Dat/Run/` assume a specific folder layout, so edit the paths for your setup. `--debug` records a full log.
+Requires Git (installed, or portable in `Bin/Git` or `_MIIIMEBin/Git`). Contact sheets need ffmpeg (`Bin/ffmpeg/bin` or `_MIIIMEBin/ffmpeg/bin`). The scripts in `Dat/Bat/` and `Dat/Run/` assume a specific Dir layout, so edit the paths for your setup. `--debug` records a full log.
 
-Git 이 필요하며(설치본 또는 `Dat/Tools/Git` 의 포터블), 시트 생성에는 ffmpeg 가 필요함. `Dat/Bat/`, `Dat/Run/` 의 스크립트는 특정 폴더 구성을 전제하므로 환경에 맞게 경로를 수정해야 함. `--debug` 인수는 전체 로그를 기록함.
+Git 이 필요하며(설치본, 또는 `Bin/Git` / `_MIIIMEBin/Git` 의 포터블), 시트 생성에는 ffmpeg (`Bin/ffmpeg/bin` 또는 `_MIIIMEBin/ffmpeg/bin`)가 필요함. `Dat/Bat/`, `Dat/Run/` 의 스크립트는 특정 폴더 구성을 전제하므로 환경에 맞게 경로를 수정해야 함. `--debug` 인수는 전체 로그를 기록함.
 
 ---
 
@@ -85,23 +85,28 @@ Git 이 필요하며(설치본 또는 `Dat/Tools/Git` 의 포터블), 시트 생
 | Section | Key | Default | Description |
 |---|---|---|---|
 | `[Options]` | `LogLevel` | `0` | 0=Off, 1=DEBUG+ ... 4=ERROR |
+| `[Options]` | `AlwaysOnTop` | `0` | `1` = keep the window on top (circle at the top right) |
 | `[Advanced]` | `LogRotationSize` | `5242880` | Maximum log size (bytes) |
-| `[Directories]` | `ComfyDir` | `..\0.49.0` | ComfyUI version folder |
-| `[Directories]` | `CacheDir` | `..\Temp` | Cache folder |
-| `[Directories]` | `DataDir` | `Dat` | `{Dat}` folder |
+| `[Directories]` | `ComfyDir` | `..\0.49.0` | ComfyUI version Dir |
+| `[Directories]` | `CacheDir` | `{ComfyUI}\..\Temp` | Cache Dir |
+| `[Directories]` | `DataDir` | `Dat` | `{Dat}` Dir |
 | `[Directories]` | `InstallDir` | `{Dat}\Bat\Install` | Install tasks |
 | `[Directories]` | `MaintainDir` | `{Dat}\Bat\Maintain` | Maintenance tasks |
 | `[Directories]` | `PreRunDir` | `{Dat}\Bat\PreRun` | Pre-run tasks |
 | `[Directories]` | `PostRunDir` | `{Dat}\Bat\PostRun` | Post-run tasks |
-| `[Files]` | `RunFile` | `{Dat}\Run\run_portable.bat` | Run script |
-| `[Files]` | `LegacyFile` | `{Dat}\Run\run_portable_legacy.bat` | Legacy Manager run script |
-| `[PowerShell]` | `RunAsAdmin` | `0` | `1` = run as administrator |
-| `[PowerShell]` | `RunPath` | `{ComfyUI}` | Start folder |
-| `[OpenDir]` | `<number>` | - | `name\|path` entry for the Open Folder list |
+| `[Directories]` | `_MIIIMEEnvDir` | `..\_MIIIME\_MIIIMEEnv\|...` | Candidates for `{_MIIIMEEnv}` |
+| `[Directories]` | `_MIIIMEBinDir` | `..\_MIIIME\_MIIIMEBin\|...` | Candidates for `{_MIIIMEBin}` |
+| `[Directories]` | `FfmpegPath` | `{_MIIIMEBin}\ffmpeg\bin` | ffmpeg Dir, falls back to `Bin\ffmpeg\bin` |
+| `[Directories]` | `GitPath` | `{_MIIIMEBin}\Git\cmd` | Git Dir, falls back to `Bin\Git\cmd` |
+| `[Terminal]` | `RunPath` | `{ComfyUI}` | Terminal start Dir |
+| `[Run]` | `MainRun` | `{Dat}\Run\run_portable.bat` | Run script |
+| `[OpenDir]` | `MainDir` | `{Dat}` | Dir for left click |
+| `[OpenDir]` | `Explorer` | - | File manager (empty = Windows Explorer) |
+| `[Terminal]` `[Run]` `[OpenDir]` `[Web]` | `<number>` | - | `name\|value` entry for the right-click menu |
 | `[Web]` | `URL`, `Browser` | - | Page and browser for Open Web |
 | `[Tasks]` | `<file name>` | `0` | `1` = checked at start (Maintain is always unchecked) |
 
-Macros: `{ComfyUI}`, `{Dat}`
+Macros: `{ComfyUI}`, `{Dat}`, `{_MIIIMEEnv}`, `{_MIIIMEBin}`
 
 > 상대 경로는 실행 파일 위치 기준임. INI 는 ANSI(CP949) 로 저장함. `[Tasks]` 는 `파일명=1` 이면 시작할 때 체크함.
 
@@ -113,6 +118,7 @@ Macros: `{ComfyUI}`, `{Dat}`
 MIIIMEDepManager/
   ├─ MIIIMEDepManager.exe        실행 파일 / Executable
   ├─ MIIIMEDepManager.ini        설정 파일 / Configuration file
+  ├─ Bin/                        ffmpeg/bin, Git/cmd (PATH)
   ├─ Set/                        원본 설정 파일 (선택) / Original.ini (optional)
   └─ Dat/
       ├─ Bat/
@@ -121,7 +127,6 @@ MIIIMEDepManager/
       │   ├─ PreRun/             실행 전 작업 / Pre-run tasks
       │   └─ PostRun/            실행 후 작업 / Post-run tasks
       ├─ Run/                    실행 / Run scripts
-      ├─ Tools/                  Git/, ffmpeg/ ... (PATH)
       └─ files/                  복사할 파일 / Files to copy
 ```
 
@@ -160,7 +165,7 @@ This is a **private project**. No technical support is provided.
 **Developer** : MIIIME  
 **Website** : https://www.miiime.com  
 **GitHub** : [@miiimeworks](https://github.com/miiimeworks)  
-**Last Update** : 2026-12-27   
+**Last Update** : 2026-12-31   
 
 <br>
 <img width="64" height="64" alt="002" src="https://github.com/miiimeworks/M4T/blob/main/4bit_Brutal/Logo/Neon/4b_Mium_64_0_G.png?raw=true">  
