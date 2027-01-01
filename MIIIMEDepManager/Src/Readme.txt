@@ -87,7 +87,7 @@ Configuration (MIIIMEDepManager.ini)
 [Run]         	MainRun         	: Run script. Default: {Dat}\Run\run_portable.bat
 [OpenDir]     	MainDir         	: Dir for left click. Default: {Dat}
 [OpenDir]     	Explorer        	: File manager (empty = Windows Explorer). Default: (empty)
-[Menus]       	number          	: name|value in [Terminal] [Run] [OpenDir] [Web] (right-click menu)
+(메뉴 항목)   	번호            	: name|value in [Terminal] [Run] [OpenDir] [Web] (right-click menu)
 [Web]         	URL, Browser    	: Page and browser for Open Web
 Macros        	{ComfyUI}, {Dat}, {_MIIIMEEnv}, {_MIIIMEBin}
 [Tasks]       	filename=1      	: checked at start / 파일명=1 이면 기본 체크 (Maintain 은 항상 해제)

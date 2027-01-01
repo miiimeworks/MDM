@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "MCC_EXE=%~dp0..\MCC\MIIIMEContactsheetCreator.exe"
+set "MCC_EXE=D:\_Apps\_MIIIME\MIIIMEContactsheetCreator2\MIIIMEContactsheetCreator.exe"
 
 if not exist "%MCC_EXE%" (
     echo [ERROR] MCC not found: %MCC_EXE%
